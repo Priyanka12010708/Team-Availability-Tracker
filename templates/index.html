@@ -1,0 +1,72 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Team Availability Tracker</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <header class="topbar">
+        <div class="brand">Team<span>Track</span></div>
+        <div class="top-label">TEAM DASHBOARD</div>
+    </header>
+
+    <main class="container">
+        <section class="heading">
+            <div>
+                <p class="eyebrow">WORKSPACE OVERVIEW</p>
+                <h1>Team Availability</h1>
+                <p class="subtitle">Manage your team's availability in one place.</p>
+            </div>
+            <div class="date-label" id="today"></div>
+        </section>
+
+        <section class="stats">
+            <div class="stat-card">
+                <span>Total Members</span>
+                <strong id="totalCount">0</strong>
+            </div>
+            <div class="stat-card available-card">
+                <span>Available</span>
+                <strong id="availableCount">0</strong>
+            </div>
+            <div class="stat-card busy-card">
+                <span>Busy</span>
+                <strong id="busyCount">0</strong>
+            </div>
+        </section>
+
+        <section class="team-panel">
+            <div class="panel-heading">
+                <div>
+                    <h2>Team Members</h2>
+                    <p>Switch a member's availability using the toggle.</p>
+                </div>
+                <span class="live-label"><span></span> LIVE STATUS</span>
+            </div>
+
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>TEAM MEMBER</th>
+                            <th>ROLE</th>
+                            <th>STATUS</th>
+                            <th>UPDATE</th>
+                        </tr>
+                    </thead>
+                    <tbody id="teamList">
+                        <tr><td colspan="4" class="loading">Loading team members...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <p class="message" id="message"></p>
+        </section>
+
+        <footer>TeamTrack · Team Availability Management</footer>
+    </main>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
